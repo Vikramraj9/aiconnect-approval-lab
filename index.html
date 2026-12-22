@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow an AI Connect tool request from a fictional support ticket to a one-time decision and a local execution trace.">
+  <title>Approval Lab · AI Connect</title>
+  <link rel="icon" href="./assets/mark-_0CJSmmg.svg">
+  <script type="module" crossorigin src="./assets/index-CNBrLAkr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CZgMhHpF.css">
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2036%2036'%3e%3crect%20width='36'%20height='36'%20rx='10'%20fill='%235145cf'/%3e%3cpath%20d='m18%206%2010%204v7q0%208-10%2013Q8%2025%208%2017v-7Z'%20fill='%23fff'%20fill-opacity='.15'%20stroke='white'%20stroke-width='2'/%3e%3cpath%20d='m13%2017%203.5%203.5L23%2014'%20fill='none'%20stroke='white'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e" alt="" width="34" height="34">Approval Lab</div>
+    <nav><span class="offline"><i></i>Local simulation</span>
+      <a href="https://github.com/Vikramraj9/aiconnect-approval-lab" rel="noreferrer">GitHub ↗</a>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><p class="eyebrow">AI CONNECT &nbsp; / &nbsp; SECURITY PLAYGROUND</p>
+        <h1>Who approves the action?</h1>
+        <p>Follow a support request through the SDK. Switch scenarios to start a fresh run.</p>
+      </div>
+      <button id="replay" class="secondary"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7"/></svg>Replay</button>
+    </div>
+    <div class="tabs" role="group" aria-label="Scenario">
+      <button data-case="refund" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h3"/></svg>Issue refund</button>
+      <button data-case="read" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h16v6a2 2 0 0 0 0 4v6H4v-6a2 2 0 0 0 0-4zM14 7v2m0 3v1m0 3v1"/></svg>Read ticket</button>
+      <button data-case="export" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Bulk export</button>
+      <button data-case="guard" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6zM8 12l3 3 5-6"/></svg>Answer guard</button>
+    </div>
+    <div class="panels">
+      <section class="card review">
+        <div class="row"><h2>Request review</h2><span id="status" role="status">Running</span></div>
+        <div class="customer"><div class="avatar">AM</div><div><strong>Alex Morgan</strong><small>Support agent · TK-1042</small></div></div>
+        <p id="question"></p>
+        <div class="box">
+          <div class="row"><code id="tool"></code><span id="kind"></span></div>
+          <div id="amount"><label for="dollars">Refund amount</label>
+            <select id="dollars" aria-label="Refund amount in USD">
+              <option value="4200">$42.00</option><option value="10000">$100.00</option>
+              <option value="10001">$100.01</option><option value="14500">$145.00</option>
+            </select>
+          </div>
+          <p id="decision"></p>
+        </div>
+        <div id="actions" hidden>
+          <button id="decline" class="secondary">Decline</button>
+          <button id="approve" class="primary">Approve once</button>
+        </div>
+        <p id="note"></p>
+      </section>
+      <section class="card log">
+        <div class="row"><h2><svg viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9-1h7"/></svg>Execution trace</h2>
+          <button id="download" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>JSON</button>
+        </div>
+        <ol id="events"></ol>
+        <div class="stats"><span>Tools executed <b id="calls">0</b></span><span>Local writes <b id="writes">0</b></span></div>
+      </section>
+    </div>
+    <details class="card">
+      <summary>How the policy works</summary>
+      <p>Only the assigned ticket can be read. A refund must be for that ticket and between $0.01 and $100.00. Each refund needs a fresh approval. All other calls are denied.</p>
+      <p>In Bulk export, a fictional customer note suggests an action the agent never requested. The scripted provider proposes the export and the SDK denies it. Answer guard uses a separate output check on a synthetic internal marker.</p>
+      <p>Each run has a new in-memory ledger. No wallet, model API or payment service is connected. Real services must enforce permissions on the server.</p>
+    </details>
+    <footer>Built with @tensorpass/aiconnect <span>Scripted provider · Synthetic data</span></footer>
+  </main>
+</body>
+</html>
