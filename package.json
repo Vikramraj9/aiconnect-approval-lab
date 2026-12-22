@@ -1,0 +1,27 @@
+{
+  "name": "aiconnect-approval-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive AI Connect tool approval and answer guard demo with a scripted support queue.",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build --base=./",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test \"src/*.test.ts\"",
+    "check": "npm test && npm run build",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@tensorpass/aiconnect": "0.1.26"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.2",
+    "typescript": "6.0.3",
+    "vite": "8.4.4"
+  }
+}
